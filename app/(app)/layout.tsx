@@ -5,6 +5,7 @@ import { Suspense, type ReactNode } from "react";
 import { SessionGuard } from "@features/auth";
 import { PatientContextBar } from "@features/patient-context";
 import { ThemeShell } from "@features/gamification";
+import { NotificationBell } from "@features/notifications";
 import { useSessionStore } from "@lib/state/client/sessionStore";
 
 function HeaderUser() {
@@ -47,7 +48,14 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 Medicines
               </Link>
             </div>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-3">
+              <Link
+                href="/care-links"
+                className="text-sm text-zinc-600 hover:underline"
+              >
+                Care
+              </Link>
+              <NotificationBell />
               <HeaderUser />
               <Link
                 href="/profile"

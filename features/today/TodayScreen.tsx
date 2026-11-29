@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { DateTime } from "luxon";
@@ -23,11 +22,7 @@ import {
 } from "@features/patient-context";
 import { useSessionStore } from "@lib/state/client/sessionStore";
 import { actorLabel } from "./actor";
-import {
-  NotificationBell,
-  PushEnableCta,
-  useReminderMetaSync,
-} from "@features/notifications";
+import { PushEnableCta, useReminderMetaSync } from "@features/notifications";
 import { GamificationWidget } from "@features/gamification";
 import { PendingInvites } from "./PendingInvites";
 import {
@@ -220,18 +215,7 @@ export function TodayScreen() {
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 p-6">
         <LinkEndedBanner />
-        <header className="flex items-center justify-between">
-          <h1 className="text-xl font-semibold">Today</h1>
-          <div className="flex items-center gap-3">
-            <Link
-              href="/care-links"
-              className="text-sm text-zinc-600 hover:underline"
-            >
-              Care
-            </Link>
-            <NotificationBell />
-          </div>
-        </header>
+        <h1 className="text-xl font-semibold">Today</h1>
         <PatientSwitcher />
         {isCaregiver ? <PendingInvites /> : null}
       </main>
@@ -305,13 +289,6 @@ export function TodayScreen() {
       <header className="flex items-center justify-between">
         <h1 className="text-xl font-semibold">Today</h1>
         <div className="flex items-center gap-3">
-          <Link
-            href="/care-links"
-            className="text-sm text-zinc-600 hover:underline"
-          >
-            Care
-          </Link>
-          <NotificationBell />
           <GamificationWidget patientId={ctx.patientId} />
         </div>
       </header>
