@@ -5,6 +5,27 @@ import { Suspense, type ReactNode } from "react";
 import { SessionGuard } from "@features/auth";
 import { PatientContextBar } from "@features/patient-context";
 import { ThemeShell } from "@features/gamification";
+import { useSessionStore } from "@lib/state/client/sessionStore";
+
+function HeaderUser() {
+  const name = useSessionStore((s) => s.me?.displayName);
+  if (!name) return null;
+  const initial = name.trim().charAt(0).toUpperCase() || "?";
+  return (
+    <Link
+      href="/profile"
+      aria-label={`Profile — ${name}`}
+      className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition-colors hover:bg-zinc-100"
+    >
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-900 text-xs font-semibold text-white">
+        {initial}
+      </span>
+      <span className="max-w-40 truncate text-sm font-medium text-zinc-700">
+        {name}
+      </span>
+    </Link>
+  );
+}
 
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
@@ -15,12 +36,15 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             <Link href="/today" className="text-sm font-semibold text-zinc-900">
               Medo
             </Link>
-            <Link
-              href="/profile"
-              className="text-sm text-zinc-600 hover:underline"
-            >
-              Profile
-            </Link>
+            <div className="flex items-center gap-1">
+              <HeaderUser />
+              <Link
+                href="/profile"
+                className="text-sm text-zinc-600 hover:underline"
+              >
+                Profile
+              </Link>
+            </div>
           </div>
           <PatientContextBar />
           {children}
