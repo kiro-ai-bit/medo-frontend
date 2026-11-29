@@ -13,6 +13,7 @@ import {
   buildRecurrence,
   browserTimezone,
   describeRecurrence,
+  describeScheduleSentence,
   type RecurrenceKind,
 } from "./recurrence";
 import { validateScheduleInput } from "./validation";
@@ -65,6 +66,13 @@ export function ScheduleBuilderScreen() {
   };
   const previewRecurrence =
     kind === "once" ? null : buildRecurrence(recurrenceInput);
+  const intervalNum = Number(interval);
+  const intervalInvalid =
+    kind !== "once" && (!Number.isInteger(intervalNum) || intervalNum < 1);
+  const parsedTimes = doseTimes
+    .split(/[\s,]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -77,6 +85,7 @@ export function ScheduleBuilderScreen() {
       kind,
       dates: recurrenceInput.dates ?? [],
       byDay,
+      interval: intervalNum,
       doseTimes: times,
       startDate,
       endDate,
@@ -179,9 +188,16 @@ export function ScheduleBuilderScreen() {
                   id="interval"
                   type="number"
                   min={1}
+                  step={1}
+                  aria-invalid={intervalInvalid || undefined}
                   value={interval}
                   onChange={(e) => setInterval_(e.target.value)}
                 />
+                {intervalInvalid ? (
+                  <p className="text-xs text-red-600" role="alert">
+                    Must be a whole number, at least 1.
+                  </p>
+                ) : null}
               </div>
               {kind === "weekly" ? (
                 <fieldset className="flex flex-col gap-1">
@@ -276,6 +292,17 @@ export function ScheduleBuilderScreen() {
             {previewRecurrence?.kind === "rrule"
               ? ` — ${previewRecurrence.rrule}`
               : ""}
+          </p>
+          <p
+            className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900"
+            data-testid="plain-summary"
+          >
+            {describeScheduleSentence({
+              ...recurrenceInput,
+              doseTimes: parsedTimes,
+              startDate,
+              endDate,
+            })}
           </p>
           {error ? (
             <p role="alert" className="text-sm text-red-600">

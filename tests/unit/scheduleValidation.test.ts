@@ -9,6 +9,7 @@ const base = {
   kind: "weekly" as const,
   dates: [] as string[],
   byDay: ["MO"],
+  interval: 1,
   doseTimes: ["08:00"],
   startDate: "2026-11-28",
   endDate: "",
@@ -55,6 +56,27 @@ describe("validateScheduleInput", () => {
     expect(
       validateScheduleInput({ ...base, doseTimes: ["08:00", "25:99"] }),
     ).toMatch(/HH:MM/);
+  });
+
+  it("rejects interval below 1 or non-integer on repeating kinds", () => {
+    expect(validateScheduleInput({ ...base, interval: 0 })).toMatch(
+      /interval/i,
+    );
+    expect(validateScheduleInput({ ...base, interval: -2 })).toMatch(
+      /interval/i,
+    );
+    expect(validateScheduleInput({ ...base, interval: 1.5 })).toMatch(
+      /interval/i,
+    );
+    expect(validateScheduleInput({ ...base, interval: 2 })).toBeNull();
+    expect(
+      validateScheduleInput({
+        ...base,
+        kind: "once",
+        dates: ["2026-12-01"],
+        interval: 0,
+      }),
+    ).toBeNull();
   });
 
   it("rejects end before start", () => {

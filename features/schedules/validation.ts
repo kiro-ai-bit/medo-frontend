@@ -24,6 +24,7 @@ export function validateScheduleInput(input: {
   kind: RecurrenceInput["kind"];
   dates: string[];
   byDay: string[];
+  interval?: number;
   doseTimes: string[];
   startDate: string;
   endDate: string;
@@ -32,8 +33,14 @@ export function validateScheduleInput(input: {
     if (input.dates.length === 0) return "Select at least one date";
     if (input.dates.some((d) => !isIsoDate(d)))
       return "Dates must be yyyy-mm-dd";
-  } else if (input.kind === "weekly" && input.byDay.length === 0) {
-    return "Select at least one weekday";
+  } else {
+    if (input.kind === "weekly" && input.byDay.length === 0) {
+      return "Select at least one weekday";
+    }
+    const n = input.interval ?? 1;
+    if (!Number.isInteger(n) || n < 1) {
+      return "Repeat interval must be a whole number, at least 1";
+    }
   }
   if (input.doseTimes.length === 0) return "At least one dose time required";
   if (input.doseTimes.some((t) => !isHhmm(t)))
