@@ -223,11 +223,14 @@ export function TodayScreen() {
         <h1 className="text-xl font-semibold">Today</h1>
         <PatientSwitcher />
         {isCaregiver ? <PendingInvites /> : null}
-        <p className="text-sm">
-          <Link href="/care-links" className="text-zinc-600 underline">
-            Care links
-          </Link>
-        </p>
+        <div className="flex items-center justify-between">
+          <p className="text-sm">
+            <Link href="/care-links" className="text-zinc-600 underline">
+              Care links
+            </Link>
+          </p>
+          <NotificationBell />
+        </div>
       </main>
     );
   }
