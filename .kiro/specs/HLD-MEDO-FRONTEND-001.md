@@ -498,11 +498,11 @@ No `/health` or `/ready` endpoint exists client-side — platform health is Verc
 - iOS push depends on user installing the PWA — platform constraint treated as requirement, not bug (PRD §13).
 - Browser API availability (IndexedDB, SW, Push, Notification) assumed on supported browsers; unsupported → degraded messaging, app still usable for online flows (owner: LLD for exact support matrix).
 - Cloudflare free-tier front layer remains V2 — no frontend impact in v1 (`inherited:map.md out-of-scope`).
-- Region `ap-south-1` for backend is a deploy-time confirm carried from Map 3 ticket 02 — frontend unaffected (CDN edge serves globally regardless).
+- Region `ap-southeast-2` confirmed at deploy (carried from Map 3 ticket 02 recommendation) — frontend unaffected (CDN edge serves globally regardless).
 
 ## 13. Scalability, performance and capacity
 
-Envelope cited: <50 concurrent users, <5k dose events/day, <10k catalog entries, single `t3.micro` backend sizing (`platform-quality-baseline.md@2026-11-21`). Frontend position in the envelope:
+Envelope cited: <50 concurrent users, <5k dose events/day, <10k catalog entries, single `t3.small` backend sizing (`platform-quality-baseline.md@2026-11-21`). Frontend position in the envelope:
 
 - Stress points: Today screen = maximum fan-out (4 parallel calls); dose-day reminder traffic concentrates around dose times; Dexie footprint per device bounded by the locked scope (7-day window + schedules + active medicines + queue).
 - Performance budget (approach level): initial route load p95 < 2.5 s mid-tier mobile 4G; mark-dose feedback < 100 ms optimistic (NFR-FE-01); bundle/PWA constraints — precached shell keeps repeat loads fast; fan-out budget per screen fixed by `frontend-map.md` (max 4 on Today); IndexedDB sizing bounded by scope + queue cap (LLD); SW strategy = precache + CacheFirst photos + NetworkOnly API (HD-FE-08).
