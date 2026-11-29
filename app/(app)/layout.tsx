@@ -33,9 +33,20 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       <SessionGuard>
         <ThemeShell>
           <div className="flex items-center justify-between border-b border-zinc-200 bg-white/60 px-4 py-2">
-            <Link href="/today" className="text-sm font-semibold text-zinc-900">
-              Medo
-            </Link>
+            <div className="flex items-center gap-4">
+              <Link
+                href="/today"
+                className="text-sm font-semibold text-zinc-900"
+              >
+                Medo
+              </Link>
+              <Link
+                href="/medicines"
+                className="text-sm text-zinc-600 hover:underline"
+              >
+                Medicines
+              </Link>
+            </div>
             <div className="flex items-center gap-1">
               <HeaderUser />
               <Link
