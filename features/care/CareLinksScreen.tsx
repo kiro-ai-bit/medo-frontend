@@ -200,31 +200,6 @@ export function CareLinksScreen() {
       ) : null}
 
       <section>
-        <h2 className="mb-2 font-medium">Pending invites</h2>
-        {offline ? (
-          <div data-testid="care-links-offline">
-            <SectionState status="offline">{null}</SectionState>
-          </div>
-        ) : invites.isPending ? (
-          <SectionState status="loading">{null}</SectionState>
-        ) : invites.isError ? (
-          <SectionState status="error" onRetry={() => void invites.refetch()}>
-            {null}
-          </SectionState>
-        ) : (invites.data ?? []).length === 0 ? (
-          <SectionState status="empty" emptyMessage="No pending invites.">
-            {null}
-          </SectionState>
-        ) : (
-          <ul className="flex flex-col gap-2">
-            {(invites.data ?? []).map((i) => (
-              <InviteRow key={i.inviteId} invite={i} />
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section>
         <h2 className="mb-2 font-medium">Active links</h2>
         {offline ? (
           <SectionState status="offline">{null}</SectionState>
@@ -253,6 +228,31 @@ export function CareLinksScreen() {
                 </div>
                 <EndLinkButton link={l} />
               </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section>
+        <h2 className="mb-2 font-medium">Pending invites</h2>
+        {offline ? (
+          <div data-testid="care-links-offline">
+            <SectionState status="offline">{null}</SectionState>
+          </div>
+        ) : invites.isPending ? (
+          <SectionState status="loading">{null}</SectionState>
+        ) : invites.isError ? (
+          <SectionState status="error" onRetry={() => void invites.refetch()}>
+            {null}
+          </SectionState>
+        ) : (invites.data ?? []).length === 0 ? (
+          <SectionState status="empty" emptyMessage="No pending invites.">
+            {null}
+          </SectionState>
+        ) : (
+          <ul className="flex flex-col gap-2">
+            {(invites.data ?? []).map((i) => (
+              <InviteRow key={i.inviteId} invite={i} />
             ))}
           </ul>
         )}
