@@ -220,17 +220,20 @@ export function TodayScreen() {
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 p-6">
         <LinkEndedBanner />
-        <h1 className="text-xl font-semibold">Today</h1>
+        <header className="flex items-center justify-between">
+          <h1 className="text-xl font-semibold">Today</h1>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/care-links"
+              className="text-sm text-zinc-600 hover:underline"
+            >
+              Care
+            </Link>
+            <NotificationBell />
+          </div>
+        </header>
         <PatientSwitcher />
         {isCaregiver ? <PendingInvites /> : null}
-        <div className="flex items-center justify-between">
-          <p className="text-sm">
-            <Link href="/care-links" className="text-zinc-600 underline">
-              Care links
-            </Link>
-          </p>
-          <NotificationBell />
-        </div>
       </main>
     );
   }
